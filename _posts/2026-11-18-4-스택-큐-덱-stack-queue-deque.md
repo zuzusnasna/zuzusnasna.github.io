@@ -3,10 +3,10 @@ layout: post
 title: "4. 스택, 큐, 덱 (Stack, Queue, Deque)"
 date: 2026-11-18 00:00:00 +0900
 categories: ["CS 학습"]
-section: "custom-cs-학습--자료구조와-알고리"
+section: "custom-cs-학습--자료구조와-알고리즘"
 section_parent: "custom-cs-학습"
 section_parent_label: "CS 학습"
-section_label: "자료구조와 알고리"
+section_label: "자료구조와 알고리즘"
 tags: ["CS"]
 ---
 ## 4.1 스택(Stack)
