@@ -472,8 +472,8 @@ noindex: true
   ];
 
   const classify = text => {
-    for (const [section, parent] of rules) {
-      if (!parent.test(text)) continue;
+    for (const [section, parent, pattern] of rules) {
+      if (!pattern.test(text)) continue;
       const option = [...categorySelect.options].find(item => item.dataset.section === section);
       return {section, parent: parent.toLowerCase(), label: option?.dataset.label || option?.textContent.trim() || section};
     }
