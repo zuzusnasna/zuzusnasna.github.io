@@ -479,3 +479,23 @@ html[data-theme="arcade"] .footer-inner strong::after{content:"  ·  INSERT COIN
   .main-nav a.nav-cta{margin:0 2px}
   .theme-toggle{margin-left:2px;padding:6px 6px;font-size:8px!important}
 }
+
+/* 글 목록 카드: 카드 어디를 눌러도 글로 이동한다(제목 링크를 카드 전체로 펼침) */
+.study-card{position:relative;cursor:pointer}
+.study-card .card-body h3 a::after{content:"";position:absolute;inset:0;z-index:1}
+.study-card:focus-within{outline:2px dashed var(--coral,#2457d6);outline-offset:3px}
+.study-card .card-body h3 a:focus-visible{outline:none}
+
+/* 양옆 여백 픽셀 장식: 본문 양쪽 여백이 충분한 넓은 화면에서만 보인다 */
+.pixel-side{display:none;position:fixed;top:104px;bottom:28px;width:120px;pointer-events:none;z-index:0}
+.pixel-side img{position:absolute;left:0;right:0;margin:0 auto;height:auto;image-rendering:pixelated;opacity:.92;animation:pixel-bob 3.2s steps(4,end) infinite alternate}
+.pixel-side .s1{animation-delay:-.8s}.pixel-side .s2{animation-delay:-1.6s}.pixel-side .s3{animation-delay:-2.4s}
+.pixel-side-l{left:max(8px,calc((100vw - 1180px)/2 - 140px))}
+.pixel-side-r{right:max(8px,calc((100vw - 1180px)/2 - 140px))}
+.pixel-side .console{top:2%;width:88px}.pixel-side .invader{top:34%;width:65px}.pixel-side .gamepad{top:55%;width:96px}.pixel-side .heart{top:80%;width:44px}.pixel-side .star{width:27px}
+.pixel-side .ufo{top:4%;width:88px}.pixel-side .rocket{top:24%;width:72px}.pixel-side .planet{top:62%;width:72px}
+.pixel-side .star.a{top:18%;left:-50px}.pixel-side .star.b{top:52%;left:60px}.pixel-side .star.c{top:86%;left:-30px}
+@keyframes pixel-bob{from{transform:translateY(0)}to{transform:translateY(-8px)}}
+@media(min-width:1480px){.pixel-side{display:block}}
+@media(prefers-reduced-motion:reduce){.pixel-side img{animation:none}}
+html[data-theme="ghost"] .pixel-side img{opacity:.5;filter:grayscale(.6)}
