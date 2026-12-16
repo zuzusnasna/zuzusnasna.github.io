@@ -7,7 +7,7 @@ section: "custom-backend--api-보호-보안"
 section_parent: "backend"
 section_parent_label: "Backend"
 section_label: "API 보호 / 보안"
-tags: [Rate Limit, Redis, Sorted Set, Lua, 429]
+tags: [Rate Limit, Redis, Sorted Set, Lua, "429"]
 ---
 
 Rate Limiting은 일정 시간 동안 한 사용자나 IP가 보낼 수 있는 요청 수를 제한하는 기법이다. 로그인 무차별 대입 공격을 늦추고, 비용이 드는 API(AI 호출, 코드 실행 등)를 보호하고, 한 사용자가 서버 자원을 독점하지 못하게 한다. 이 글에서는 대표적인 알고리즘 네 가지를 비교하고, Redis 정렬 집합(Sorted Set)으로 슬라이딩 윈도우를 구현하는 방법을 정리했다.
