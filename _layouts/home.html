@@ -152,7 +152,7 @@ layout: default
       {% endif %}
 
       {% assign display_title = post.title | remove_first: '개인 프로젝트 : ' | remove_first: '팀 프로젝트 : ' | remove_first: '설계 : ' | remove_first: '부트캠프 : ' %}
-      <article class="study-card" data-section="{{ classification }}" data-parent-section="{{ parent_classification }}" data-search="{{ display_title | append: ' ' | append: post.excerpt | append: ' ' | append: post.tags | strip_html | downcase | escape }}"><div class="card-date">{{ post.date | date: "%Y.%m.%d" }}</div><div class="card-body"><h3><a href="{{ post.url | relative_url }}">{{ display_title }}</a></h3><p>{{ post.excerpt | strip_html | strip_newlines | truncate: 180 }}</p><div class="post-tags">{% for tag in post.tags %}<span>#{{ tag }}</span>{% endfor %}</div></div></article>
+      <article class="study-card" data-section="{{ classification }}" data-parent-section="{{ parent_classification }}" data-search="{{ display_title | append: ' ' | append: post.excerpt | append: ' ' | append: post.tags | strip_html | downcase | escape }}"><div class="card-body"><h3><a href="{{ post.url | relative_url }}">{{ display_title }}</a></h3><p>{{ post.excerpt | strip_html | strip_newlines | truncate: 180 }}</p><div class="post-tags">{% for tag in post.tags %}<span>#{{ tag }}</span>{% endfor %}</div></div></article>
       {% endfor %}
     </div>
     <div class="empty" id="empty" hidden>검색 조건에 맞는 공부 글이 없습니다.</div>

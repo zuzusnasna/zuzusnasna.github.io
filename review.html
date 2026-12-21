@@ -1,0 +1,125 @@
+---
+layout: default
+title: 복습 현황
+permalink: /review/
+---
+<section class="review-page">
+  <h1>복습 현황</h1>
+  <p class="review-lead">CS 학습 글의 복습 횟수를 한곳에서 관리합니다. 글마다 최대 5회까지 순서대로 체크하고, 마지막 복습일을 기준으로 다음 복습일(3일, 7일, 14일, 30일 뒤)을 계산합니다.</p>
+
+  <div class="review-stats" id="review-stats"></div>
+
+  <div class="review-tools">
+    <select id="review-filter-section" aria-label="분류"></select>
+    <select id="review-filter-status" aria-label="상태">
+      <option value="all">전체</option>
+      <option value="due">복습할 차례</option>
+      <option value="new">아직 안 읽음(0회)</option>
+      <option value="progress">진행 중</option>
+      <option value="done">5회 완료</option>
+    </select>
+    <button type="button" id="review-export">기록 내보내기</button>
+    <button type="button" id="review-import">기록 가져오기</button>
+    <input type="file" id="review-import-file" accept="application/json,.json" hidden>
+  </div>
+  <p class="review-note" id="review-message" role="status">복습 기록은 이 브라우저에만 저장됩니다. PC와 노트북을 함께 쓴다면 한쪽에서 내보내기를 하고 다른 쪽에서 가져오기를 하세요. 같은 글은 기록이 더 긴 쪽이 남습니다.</p>
+
+  <table class="review-table">
+    <thead><tr><th>분류</th><th>글</th><th>복습 횟수</th><th>마지막 복습</th><th>다음 복습</th></tr></thead>
+    <tbody id="review-body"></tbody>
+  </table>
+</section>
+
+<script id="review-posts" type="application/json">[{% assign first = true %}{% for post in site.posts %}{% if post.categories contains 'CS 학습' %}{% unless first %},{% endunless %}{% assign first = false %}{"slug":{{ post.slug | jsonify }},"title":{{ post.title | jsonify }},"url":{{ post.url | relative_url | jsonify }},"section":{{ post.section_label | default: '기타' | jsonify }}}{% endif %}{% endfor %}]</script>
+<script src="{{ '/assets/js/review.js' | relative_url }}"></script>
+<script>
+(() => {
+  const R = window.CSReview;
+  const posts = JSON.parse(document.getElementById('review-posts').textContent);
+  const body = document.getElementById('review-body');
+  const stats = document.getElementById('review-stats');
+  const sectionSelect = document.getElementById('review-filter-section');
+  const statusSelect = document.getElementById('review-filter-status');
+  const message = document.getElementById('review-message');
+
+  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; };
+
+  const sections = [...new Set(posts.map(p => p.section))].sort((a, b) => a.localeCompare(b, 'ko'));
+  sectionSelect.appendChild(new Option('전체 분류', 'all'));
+  sections.forEach(s => sectionSelect.appendChild(new Option(s, s)));
+
+  const statusOf = s => s.done ? 'done' : s.count === 0 ? 'new' : s.due ? 'due' : 'progress';
+
+  function rows() {
+    const data = R.load();
+    return posts.map(p => {
+      const dates = data[p.slug] ? data[p.slug].dates : [];
+      return Object.assign({}, p, { summary: R.summarize(dates) });
+    });
+  }
+
+  function renderStats(all) {
+    const count = k => all.filter(r => statusOf(r.summary) === k).length;
+    const items = [['전체 글', all.length], ['복습할 차례', count('due')], ['아직 안 읽음', count('new')], ['진행 중', count('progress')], ['5회 완료', count('done')]];
+    stats.textContent = '';
+    items.forEach(([label, value]) => {
+      const box = el('div', 'review-stat');
+      box.appendChild(el('strong', '', String(value)));
+      box.appendChild(el('span', '', label));
+      stats.appendChild(box);
+    });
+  }
+
+  function sortKey(r) {
+    const st = statusOf(r.summary);
+    const rank = { due: 0, progress: 1, new: 2, done: 3 }[st];
+    return rank + '|' + (r.summary.next || '9999-99-99') + '|' + r.title;
+  }
+
+  function render() {
+    const all = rows();
+    renderStats(all);
+    const sec = sectionSelect.value;
+    const st = statusSelect.value;
+    const list = all
+      .filter(r => (sec === 'all' || r.section === sec) && (st === 'all' || statusOf(r.summary) === st))
+      .sort((a, b) => sortKey(a).localeCompare(sortKey(b), 'ko'));
+    body.textContent = '';
+    if (!list.length) {
+      const tr = el('tr'); const td = el('td', 'review-empty', '조건에 맞는 글이 없습니다.'); td.colSpan = 5; tr.appendChild(td); body.appendChild(tr);
+      return;
+    }
+    list.forEach(r => {
+      const tr = el('tr');
+      const tdSection = el('td'); tdSection.appendChild(el('span', 'review-section-tag', r.section));
+      const tdTitle = el('td'); const a = el('a', '', r.title); a.href = r.url; tdTitle.appendChild(a);
+      const tdBoxes = el('td'); const boxes = el('div', 'review-boxes'); tdBoxes.appendChild(boxes);
+      const tdLast = el('td', '', r.summary.last || '-');
+      const next = r.summary.done ? '완료' : r.summary.count === 0 ? '지금' : r.summary.next;
+      const tdNext = el('td', r.summary.due ? 'review-due' : '', next);
+      R.renderBoxes(boxes, r.slug, render);
+      tr.append(tdSection, tdTitle, tdBoxes, tdLast, tdNext);
+      body.appendChild(tr);
+    });
+  }
+
+  sectionSelect.addEventListener('change', render);
+  statusSelect.addEventListener('change', render);
+  document.getElementById('review-export').addEventListener('click', R.exportData);
+  const fileInput = document.getElementById('review-import-file');
+  document.getElementById('review-import').addEventListener('click', () => fileInput.click());
+  fileInput.addEventListener('change', async () => {
+    const file = fileInput.files[0];
+    if (!file) return;
+    try {
+      const n = R.importData(await file.text());
+      message.textContent = n + '개 글의 기록을 가져왔습니다.';
+      render();
+    } catch (e) {
+      message.textContent = '가져오지 못했습니다. 이 페이지에서 내보낸 JSON 파일인지 확인하세요.';
+    }
+    fileInput.value = '';
+  });
+  render();
+})();
+</script>

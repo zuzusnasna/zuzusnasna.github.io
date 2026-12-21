@@ -1,0 +1,45 @@
+/* 작성일은 화면에 표시하지 않으므로 카드의 날짜 열을 없앤다. */
+.study-card,html[data-theme="arcade"] .study-card{grid-template-columns:minmax(0,1fr)!important}
+
+/* 복습 체크 위젯과 /review/ 페이지. 두 테마(arcade, ghost) 모두에서 쓰도록 변수에 대체값을 둔다. */
+.review-box{margin:48px 0 8px;padding:22px 24px;border:1px solid var(--line,#e5e7eb);border-radius:10px;background:var(--surface,#fff);color:var(--ink,#15171a)}
+.review-box h2{margin:0 0 6px;font-size:17px}
+.review-help{margin:0 0 14px;font-size:13px;color:var(--muted,#64748b);line-height:1.6}
+.review-boxes{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 12px}
+.review-check{position:relative;display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid var(--line,#e5e7eb);border-radius:8px;background:var(--soft,#f1f5f9);cursor:pointer;font-size:13px;user-select:none}
+.review-check input{width:16px;height:16px;margin:0;accent-color:var(--accent,#15171a);cursor:pointer}
+.review-check input:disabled{cursor:not-allowed;opacity:.45}
+.review-check.is-done{border-color:var(--accent,#15171a);background:var(--accent-soft,#f1f5f9);font-weight:600}
+.review-check-n::after{content:'회'}
+.review-meta{margin:0 0 8px;font-size:13px;color:var(--body,#334155)}
+.review-link{font-size:12px;color:var(--muted,#64748b);text-decoration:underline}
+
+.review-page{max-width:980px;margin:0 auto}
+.review-page h1{margin:0 0 8px}
+.review-lead{margin:0 0 20px;color:var(--muted,#64748b);font-size:14px;line-height:1.7}
+.review-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:0 0 18px}
+.review-stat{padding:12px 14px;border:1px solid var(--line,#e5e7eb);border-radius:8px;background:var(--surface,#fff)}
+.review-stat strong{display:block;font-size:22px}
+.review-stat span{font-size:12px;color:var(--muted,#64748b)}
+.review-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}
+.review-tools select,.review-tools button{padding:7px 10px;border:1px solid var(--line,#e5e7eb);border-radius:6px;background:var(--surface,#fff);color:var(--ink,#15171a);font:inherit;font-size:13px}
+.review-tools button{cursor:pointer}
+.review-tools button:hover{background:var(--soft,#f1f5f9)}
+.review-note{margin:0 0 14px;font-size:12px;color:var(--muted,#64748b);line-height:1.6}
+.review-table{width:100%;border-collapse:collapse;font-size:13px}
+.review-table th,.review-table td{padding:10px 8px;border-bottom:1px solid var(--line,#e5e7eb);text-align:left;vertical-align:middle}
+.review-table th{font-size:12px;color:var(--muted,#64748b);font-weight:600}
+.review-table td a{color:inherit;text-decoration:none;font-weight:600}
+.review-table td a:hover{text-decoration:underline}
+.review-table .review-boxes{margin:0;gap:4px}
+.review-table .review-check{padding:4px 7px;gap:4px;font-size:12px}
+.review-table .review-check-n{display:none}
+.review-section-tag{display:inline-block;padding:2px 8px;border-radius:999px;background:var(--soft,#f1f5f9);font-size:11px;color:var(--muted,#64748b);white-space:nowrap}
+.review-due{color:#c2410c;font-weight:700}
+.review-empty{padding:28px;text-align:center;color:var(--muted,#64748b)}
+@media(max-width:700px){
+  .review-table thead{display:none}
+  .review-table,.review-table tbody,.review-table tr,.review-table td{display:block;width:100%}
+  .review-table tr{padding:10px 0;border-bottom:1px solid var(--line,#e5e7eb)}
+  .review-table td{border:0;padding:3px 0}
+}
