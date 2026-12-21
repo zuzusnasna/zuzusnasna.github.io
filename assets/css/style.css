@@ -499,3 +499,30 @@ html[data-theme="arcade"] .footer-inner strong::after{content:"  ·  INSERT COIN
 @media(min-width:1480px){.pixel-side{display:block}}
 @media(prefers-reduced-motion:reduce){.pixel-side img{animation:none}}
 html[data-theme="ghost"] .pixel-side img{opacity:.5;filter:grayscale(.6)}
+
+/* 가독성: 아래 "유지" 목록 외에는 픽셀 글꼴을 쓰지 않는다. (헤더, 사이드바 라벨·메뉴, 목록 상단 제목만 픽셀 유지) */
+html[data-theme="arcade"]{--ui:var(--read);--pix:var(--read)}
+html[data-theme="arcade"] .study-hero .eyebrow,
+html[data-theme="arcade"] .write-head .eyebrow,
+html[data-theme="arcade"] .panel-index,
+html[data-theme="arcade"] .body-editor-heading span,
+html[data-theme="arcade"] .tag-search-heading,
+html[data-theme="arcade"] .study-stats span{font-size:12px;font-weight:600;letter-spacing:.04em}
+html[data-theme="arcade"] .toc-title{font-size:13px;font-weight:700}
+html[data-theme="arcade"] .study-stats strong{font-size:34px;font-weight:700}
+html[data-theme="arcade"] .study-hero h1,
+html[data-theme="arcade"] .card-body h3,
+html[data-theme="arcade"] .post-detail h1,
+html[data-theme="arcade"] .post-content h2,
+html[data-theme="arcade"] .post-content h3,
+html[data-theme="arcade"] .post-content h4,
+html[data-theme="arcade"] .write-head h1{font-weight:700}
+html[data-theme="arcade"] .footer-inner strong::after{font-size:12px}
+/* 유지: 사진에 표시된 부분 */
+html[data-theme="arcade"] .brand,
+html[data-theme="arcade"] .main-nav a,
+html[data-theme="arcade"] .study-nav-item,
+html[data-theme="arcade"] .study-toolbar h2{font-family:'Galmuri11','Pretendard Variable',Pretendard,sans-serif;font-weight:400}
+html[data-theme="arcade"] .theme-toggle,
+html[data-theme="arcade"] .nav-title,
+html[data-theme="arcade"] .toolbar-label{font-family:'Press Start 2P','Galmuri11',monospace}
